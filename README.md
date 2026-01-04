@@ -85,17 +85,17 @@ sequenceDiagram
 
 ```mermaid
 flowchart TD
-  A[调用 mint(proof, initialAttributes)] --> B{支付>=mintPrice?}
-  B -- 否 --> X[revert]
-  B -- 是 --> C{minter 或 Merkle 白名单?}
+  A["调用 mint(proof, initialAttributes)"] --> B{"支付 >= mintPrice ?"}
+  B -- 否 --> X["revert"]
+  B -- 是 --> C{"minter 或 Merkle 白名单 ?"}
   C -- 否 --> X
-  C -- 是 --> D{mintedCount < maxMintPerAddress?}
+  C -- 是 --> D{"mintedCount < maxMintPerAddress ?"}
   D -- 否 --> X
-  D -- 是 --> E[分配 tokenId 并 _safeMint]
-  E --> F{initialAttributes 非空?}
-  F -- 是 --> G[写入 tokenAttributes[tokenId]]
-  F -- 否 --> H[结束]
-  G --> H[结束]
+  D -- 是 --> E["分配 tokenId 并 _safeMint"]
+  E --> F{"initialAttributes 非空 ?"}
+  F -- 是 --> G["写入 tokenAttributes[tokenId]"]
+  F -- 否 --> H["结束"]
+  G --> H
 ```
 
 ### 数据模型
